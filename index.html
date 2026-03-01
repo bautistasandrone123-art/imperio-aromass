@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperio Aromas</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(135deg,#1a1a1a,#3b2a1d);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===== LLUVIA DE CAFE ===== */
+.bean{
+    position:fixed;
+    top:-20px;
+    width:8px;
+    height:12px;
+    background:#4b2e2e;
+    border-radius:50%;
+    animation:fall linear infinite;
+    opacity:0.8;
+    z-index:1;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* ===== HEADER ===== */
+header{
+    text-align:center;
+    padding:40px 20px;
+    z-index:2;
+    position:relative;
+}
+
+h1{
+    color:#d4a373;
+    font-size:3em;
+}
+
+/* ===== BOTONES ===== */
+.menu{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+}
+
+.menu button{
+    width:220px;
+    padding:12px;
+    background:black;
+    color:white;
+    border:2px solid #d4a373;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.menu button:hover{
+    background:#d4a373;
+    color:black;
+}
+
+/* ===== SECCIONES ===== */
+.seccion{
+    display:none;
+    padding:30px;
+    text-align:center;
+}
+
+.productos{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+.producto{
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    width:260px;
+    transition:0.3s;
+}
+
+.producto:hover{
+    transform:scale(1.05);
+}
+
+.producto img{
+    width:200px;
+    height:200px;
+    object-fit:contain;
+}
+
+.precio{
+    color:#d4a373;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.producto button{
+    padding:8px;
+    margin-top:5px;
+    background:#d4a373;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+/* ===== CARRITO ===== */
+#carrito{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:black;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #d4a373;
+    width:240px;
+    z-index:3;
+}
+
+#lista div{
+    font-size:14px;
+    margin:4px 0;
+}
+
+.whatsapp{
+    background:#25D366;
+    border:none;
+    padding:10px;
+    width:100%;
+    margin-top:10px;
+    cursor:pointer;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Imperio Aromas</h1>
+<p>Perfumes árabes premium & decantes exclusivos</p>
+</header>
+
+<div class="menu">
+<button onclick="mostrar('enteros')">Perfumes Enteros</button>
+<button onclick="mostrar('decantes')">Decantes</button>
+</div>
+
+<!-- ENTEROS -->
+<div id="enteros" class="seccion">
+<h2>Perfumes Enteros</h2>
+<div class="productos">
+
+<div class="producto">
+<img src="img/honor.jpg">
+<h3>Honor & Glory</h3>
+<div class="precio">$80.000</div>
+<button onclick="agregar('Honor & Glory',80000)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="img/aoud.jpg">
+<h3>Aoud For Glory</h3>
+<div class="precio">$80.000</div>
+<button onclick="agregar('Aoud For Glory',80000)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="img/khamrah.jpg">
+<h3>Khamrah Qahwa</h3>
+<div class="precio">$100.000</div>
+<button onclick="agregar('Khamrah Qahwa',100000)">Agregar</button>
+</div>
+
+<div class="producto">
+<img src="img/mandaryn.jpg">
+<h3>Mandaryn Sky Elixir</h3>
+<div class="precio">$70.000</div>
+<button onclick="agregar('Mandaryn Sky Elixir',70000)">Agregar</button>
+</div>
+
+</div>
+</div>
+
+<!-- DECANTES -->
+<div id="decantes" class="seccion">
+<h2>Decantes</h2>
+<div class="productos">
+
+<div class="producto">
+<h3>Decante 5ml</h3>
+<div class="precio">$10.000</div>
+<button onclick="agregar('Decante 5ml',10000)">Agregar</button>
+</div>
+
+<div class="producto">
+<h3>Decante 10ml</h3>
+<div class="precio">$16.000</div>
+<button onclick="agregar('Decante 10ml',16000)">Agregar</button>
+</div>
+
+</div>
+</div>
+
+<!-- CARRITO -->
+<div id="carrito">
+🛒 Carrito
+<div id="lista"></div>
+<p id="total">Total: $0</p>
+<button class="whatsapp" onclick="finalizar()">Finalizar por WhatsApp</button>
+</div>
+
+<script>
+function mostrar(id){
+    document.querySelectorAll('.seccion').forEach(s=>s.style.display='none');
+    document.getElementById(id).style.display='block';
+}
+
+let carrito=[];
+let total=0;
+
+function agregar(nombre,precio){
+    carrito.push(nombre+" - $"+precio);
+    total+=precio;
+    document.getElementById("lista").innerHTML+=`<div>${nombre} - $${precio}</div>`;
+    document.getElementById("total").innerText="Total: $"+total;
+}
+
+function finalizar(){
+    let mensaje="Hola quiero comprar:%0A"+carrito.join("%0A")+"%0ATotal: $"+total;
+    window.open("https://wa.me/5493541592506?text="+mensaje);
+}
+
+/* LLUVIA DE CAFE */
+for(let i=0;i<80;i++){
+    let bean=document.createElement("div");
+    bean.className="bean";
+    bean.style.left=Math.random()*100+"vw";
+    bean.style.animationDuration=(2+Math.random()*3)+"s";
+    bean.style.width=(5+Math.random()*5)+"px";
+    bean.style.height=(8+Math.random()*6)+"px";
+    document.body.appendChild(bean);
+}
+</script>
+
+</body>
+</html>
