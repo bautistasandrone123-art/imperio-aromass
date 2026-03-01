@@ -14,25 +14,6 @@ body{
     overflow-x:hidden;
 }
 
-/* ===== LLUVIA DE CAFE ===== */
-.bean{
-    position:fixed;
-    top:-20px;
-    width:8px;
-    height:12px;
-    background:#4b2e2e;
-    border-radius:50%;
-    animation:fall linear infinite;
-    opacity:0.8;
-    z-index:1;
-}
-
-@keyframes fall{
-    to{
-        transform:translateY(110vh);
-    }
-}
-
 /* ===== HEADER ===== */
 header{
     text-align:center;
@@ -242,17 +223,6 @@ function agregar(nombre,precio){
 function finalizar(){
     let mensaje="Hola quiero comprar:%0A"+carrito.join("%0A")+"%0ATotal: $"+total;
     window.open("https://wa.me/5493541592506?text="+mensaje);
-}
-
-/* LLUVIA DE CAFE */
-for(let i=0;i<80;i++){
-    let bean=document.createElement("div");
-    bean.className="bean";
-    bean.style.left=Math.random()*100+"vw";
-    bean.style.animationDuration=(2+Math.random()*3)+"s";
-    bean.style.width=(5+Math.random()*5)+"px";
-    bean.style.height=(8+Math.random()*6)+"px";
-    document.body.appendChild(bean);
 }
 </script>
 
